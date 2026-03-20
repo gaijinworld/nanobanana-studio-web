@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import { AttachmentChips } from './AttachmentChips';
-import { ArrowUp, Loader2, Maximize, RectangleHorizontal, Thermometer, ChevronDown, CloudUpload, X } from 'lucide-react';
+import { ArrowUp, Loader2, Maximize, RectangleHorizontal, Thermometer, ChevronDown, CloudUpload } from 'lucide-react';
 
 type OutputSize = '1K' | '2K' | '4K';
 type Temperature = 0 | 0.5 | 1 | 1.5 | 2;
@@ -86,7 +86,7 @@ export function ImageToImageForm({
     });
   };
 
-  const uploadFiles = async (fileList: FileList | File[]) => {
+  const uploadFiles = useCallback(async (fileList: FileList | File[]) => {
     const filesToUpload = Array.from(fileList).filter(f => f.type.startsWith('image/'));
 
     if (filesToUpload.length === 0) {
@@ -134,7 +134,7 @@ export function ImageToImageForm({
     } finally {
       setUploading(false);
     }
-  };
+  }, [pendingFiles.length]);
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
@@ -144,7 +144,7 @@ export function ImageToImageForm({
         uploadFiles(e.dataTransfer.files);
       }
     },
-    [disabled, pendingFiles]
+    [disabled, uploadFiles]
   );
 
   const handleDragOver = (e: React.DragEvent) => {

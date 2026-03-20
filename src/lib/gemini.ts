@@ -364,7 +364,7 @@ export function cleanupTempFile(filePath: string): void {
     if (existsSync(filePath)) {
       unlinkSync(filePath);
     }
-  } catch (error) {
+  } catch {
     console.warn(`Failed to cleanup temp file: ${filePath}`);
   }
 }

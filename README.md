@@ -55,14 +55,14 @@
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+
 - [Gemini API Key](https://aistudio.google.com/apikey) with access to image generation
 
 ## Installation
 
 ```bash
-git clone https://github.com/aaronkwhite/nanobanana-studio.git
-cd nanobanana-studio
+git clone https://github.com/aaronkwhite/nanobanana-studio-web.git
+cd nanobanana-studio-web
 npm install
 npm run dev
 ```
@@ -111,7 +111,7 @@ npm run db:restore [name]
 
 ## Tech Stack
 
-- [Next.js 15](https://nextjs.org/) - React framework with App Router
+- [Next.js 16](https://nextjs.org/) - React framework with App Router
 - [React 19](https://react.dev/) - UI library
 - [Tailwind CSS 4](https://tailwindcss.com/) - Styling
 - [SQLite](https://www.sqlite.org/) - Local database via better-sqlite3

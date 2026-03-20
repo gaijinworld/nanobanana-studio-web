@@ -22,7 +22,7 @@ export function DropZone({ files, onFilesChange, disabled = false, maxFiles = 10
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const uploadFiles = async (fileList: FileList | File[]) => {
+  const uploadFiles = useCallback(async (fileList: FileList | File[]) => {
     const filesToUpload = Array.from(fileList).filter(f => f.type.startsWith('image/'));
 
     if (filesToUpload.length === 0) {
@@ -71,7 +71,7 @@ export function DropZone({ files, onFilesChange, disabled = false, maxFiles = 10
     } finally {
       setUploading(false);
     }
-  };
+  }, [files, maxFiles, onFilesChange]);
 
   const createPreview = (file: File): Promise<string> => {
     return new Promise((resolve) => {
@@ -89,7 +89,7 @@ export function DropZone({ files, onFilesChange, disabled = false, maxFiles = 10
         uploadFiles(e.dataTransfer.files);
       }
     },
-    [disabled, files, onFilesChange, maxFiles]
+    [disabled, uploadFiles]
   );
 
   const handleDragOver = (e: React.DragEvent) => {

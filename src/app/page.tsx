@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { ModeSelector } from '@/components/ModeSelector';
 import { TextToImageForm } from '@/components/TextToImageForm';
 import { ImageToImageForm } from '@/components/ImageToImageForm';
-import { ImageGrid, type ImageResult } from '@/components/ImageGrid';
+import { type ImageResult } from '@/components/ImageGrid';
 import { SettingsModal } from '@/components/SettingsModal';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Settings, AlertCircle, Banana, Loader2, X, RotateCcw, Maximize, Thermometer, Copy, Check, Coffee } from 'lucide-react';

@@ -49,13 +49,6 @@ export function TextToImageForm({ onSubmit, disabled = false }: TextToImageFormP
     }
   }, [prompt]);
 
-  const addToQueue = () => {
-    if (prompt.trim()) {
-      setQueue([...queue, { id: crypto.randomUUID(), prompt: prompt.trim() }]);
-      setPrompt('');
-    }
-  };
-
   const removeFromQueue = (id: string) => {
     setQueue(queue.filter((item) => item.id !== id));
   };
